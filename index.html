@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="从零复习线性代数：交互坐标图、逐步解题与期末自测。">
+<title>线性代数 · 交互复习讲义</title>
+<style>
+:root{--ink:#102c50;--blue:#1855bd;--muted:#526987;--line:#dce8f6;--paper:#fff;--wash:#edf5ff;--sky:#f7faff;--accent:#087f93;--shadow:0 15px 40px #164c9711}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--sky);font:16px/1.72 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}a{color:var(--blue)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #4083ec;outline-offset:4px}h1,h2,h3,p{margin:0}h2{font-size:clamp(1.58rem,3.5vw,2.2rem);line-height:1.32}h3{font-size:1.16rem}section[id]{scroll-margin-top:84px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:2;background:#fffffff2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.top .wrap{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:760;white-space:nowrap}.brand b{background:var(--blue);color:white;padding:2px 9px;border-radius:7px;font-family:Georgia,serif}.nav{display:flex;gap:clamp(12px,3vw,32px)}.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}.nav a:hover{color:var(--blue)}.hero{background:radial-gradient(ellipse at 76% 35%,#daebff,transparent 70%),#f5f9ff;border-bottom:1px solid var(--line)}.hero .wrap{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:36px;padding:69px 0 62px}.hero h1{font-size:clamp(2.1rem,5vw,4.24rem);line-height:1.14;letter-spacing:-.04em}.hero h1 span{display:block;color:var(--blue)}.hero p{max-width:36ch;color:var(--muted);margin:23px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.button,.chip{display:inline-block;border:1px solid var(--line);border-radius:9px;background:white;color:var(--blue);padding:8px 14px;text-decoration:none;font-weight:650}.primary{background:var(--blue);border-color:var(--blue);color:white}.hero figure{margin:0;background:#ffffffad;border:1px solid white;box-shadow:var(--shadow);padding:12px;border-radius:18px}.hero figcaption{padding:2px 12px 8px;color:var(--muted);font-size:.85rem}main>section{padding:54px 0 0}.lead{color:var(--muted);margin:7px 0 23px}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.map a{display:block;text-decoration:none;border:1px solid var(--line);background:white;border-radius:12px;padding:14px 16px;font-weight:660}.map a:hover{border-color:var(--blue);background:var(--wash)}.map small{display:block;color:var(--muted);font-weight:400}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.tabs button,.presets button{border:1px solid var(--line);color:var(--ink);background:white;border-radius:8px;padding:6px 12px}.tabs button[aria-pressed=true]{color:white;border-color:var(--blue);background:var(--blue)}.lab{display:grid;grid-template-columns:1.34fr 1fr;gap:18px;padding:16px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.plotbox{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fbff}.plot{display:block;width:100%;height:auto;aspect-ratio:5/3}.plot text{font:12px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#f8fbff;stroke-width:3px;stroke-linejoin:round}.control{padding:6px 8px}.control p{margin:5px 0 8px;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:13px 0}.fields label{font-size:.86rem;color:var(--muted);min-width:0}.fields output{float:right;color:var(--blue);font-variant-numeric:tabular-nums;font-weight:740}.fields input{display:block;width:100%;min-width:0;accent-color:var(--blue)}.presets{display:flex;flex-wrap:wrap;gap:6px}.presets button{font-size:.82rem}.result,.quick{background:var(--wash);border-left:3px solid #75a7ed;border-radius:7px;padding:10px 13px;margin-top:11px}.result{min-height:54px;font-size:.92rem;overflow-wrap:anywhere}.legend{padding:8px 12px;color:var(--muted);font-size:.81rem;border-top:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.card p{margin-top:7px}.formula{background:#f6f9ff;border:1px solid var(--line);padding:8px 12px;color:var(--navy);border-radius:7px;font:1.04rem/1.7 Georgia,"Microsoft YaHei",serif;overflow-wrap:anywhere}.card a{font-size:.91rem}.quick strong{color:var(--blue);display:block}.card details,.quiz details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}.card summary,.quiz summary{cursor:pointer;font-weight:700;color:var(--blue)}.steps{padding-left:1.25em;margin:7px 0}.steps li{margin-bottom:5px}.quiz{display:grid;gap:9px}.quiz details{margin:0;padding:11px 15px;border:1px solid var(--line);background:white;border-radius:9px}.quiz p{margin-top:7px}.ref{font-size:.88rem;color:var(--muted)}footer{margin-top:49px;border-top:1px solid var(--line);padding:19px 0 34px;color:var(--muted)}@media(max-width:760px){.hero .wrap,.lab{grid-template-columns:1fr}.hero .wrap{padding:39px 0 33px;gap:21px}.map{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}main>section{padding-top:40px}}@media(max-width:390px){.wrap{width:calc(100% - 24px)}.nav a:first-child{display:none}.lab{padding:9px}.card{padding:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap"><a class="brand" href="#top"><b>LA</b>线性代数</a><nav class="nav" aria-label="主导航"><a href="#map">知识地图</a><a href="#lab">交互实验</a><a href="#chapters">章节讲解</a><a href="#quiz">自测</a></nav></div></header>
+<div class="hero"><div class="wrap">
+<div><h1>从零复习<span>线性代数</span></h1><p>先看两条直线要在哪里相交，再把方程、矩阵、空间和特征方向串起来。改变图中的参数，用手算验证你看到的结果。</p><div class="actions"><a class="button primary" href="#lab">打开交互实验</a><a class="button" href="#map">看复习路线</a></div></div>
+<figure><svg class="plot" id="heroPlot" viewBox="0 0 500 300" role="img" aria-label="单位方格在矩阵作用下映成平行四边形"></svg><figcaption>矩阵的两列给出基向量的像，方格的新边由这两列决定。</figcaption></figure>
+</div></div>
+<main class="wrap">
+<section id="map"><h2>知识地图</h2><p class="lead">先把前两步练熟，再沿两条路线走向换基和几何应用。</p><div id="mapLinks" class="map"></div></section>
+<section id="lab"><h2>交互实验</h2><p class="lead">移动滑块或选一个预设，对照坐标图和旁边的计算结果。</p>
+<div class="tabs" id="tabs" aria-label="实验切换"></div>
+<div class="lab"><div class="plotbox"><svg id="plot" class="plot" viewBox="0 0 500 300" role="img"></svg><div id="legend" class="legend"></div></div>
+<div class="control"><h3 id="labTitle"></h3><p id="labIntro"></p><div class="fields" id="fields"></div><div class="presets" id="presets"></div><div id="result" class="result" aria-live="polite"></div></div></div>
+</section>
+<section id="chapters"><h2>章节讲解与重点题型</h2><p class="lead">打开每章的例题，按步骤走一遍，再用自测检查。</p><div id="cards" class="cards"></div></section>
+<section id="quiz"><h2>考前自测</h2><p class="lead">先写出第一步和结论，再展开对照。</p><div id="quizList" class="quiz"></div></section>
+</main>
+<footer><div class="wrap"><a href="#top">返回顶部</a>　·　<a href="https://github.com/ZJZphysics/linear-algebra-review">查看网站源码</a></div></footer>
+<script>
+/* Data and drawing routines are kept local so the review works offline. */
+const chapters = [
+['solve','方程组与消元','同时满足哪些约束？','把每个方程排成一行，右端也参与变换。交换行、某行乘非零数、某行加另一行倍数，都保持解集。','r=rank A，r′=rank[A|b]。r＜r′ 无解。r=r′ 时自由变量有 n−r 个。','一条直线是一条约束。两条直线相交、重合、平行分离，对应唯一解、无穷多解、无解。','解 x+y=1、x+ay=b。',['第二式减第一式，得 (a−1)y=b−1。','a≠1 时 y=(b−1)/(a−1)，再求 x=1−y。','a=1 时单独判断。b=1 有自由变量，b≠1 出现矛盾。']],
+['matrix','矩阵、行列式与逆','矩阵怎样改变坐标网格？','A 的第 j 列是 Aeⱼ，也是该基向量的像。AB 先做 B，再做 A。换两行使行列式变号，一行加另一行的倍数时原值保持。','det [[a,b],[c,d]]=ad−bc。方阵可逆 ⇔ det A≠0 ⇔ rank A=n。','两列像确定平行四边形。绝对行列式给面积倍率，符号记录定向，面积为零时有方向被压扁。','求 [[2,1],[1,1]] 的逆。',['写出 [A|I]，交换第一和第二行。','第二行减第一行两倍，再给第二行乘 −1。','第一行减第二行，左边为 I，右边为 [[1,−1],[−1,2]]。']],
+['span','张成、相关性与秩','独立方向有几个？','把向量排成列并消元。有非零系数使线性组合为零，就叫线性相关。张成空间收集所有线性组合。','dim Col A=rank A，dim ker A=n−rank A。列空间基取原矩阵的主元列。','两根箭头同线，数乘后再相加只能沿一条线。方向独立时，两根箭头能张成整个平面。','找列空间基和基础解系，A=[[1,2,1],[0,0,1]]。',['主元列是第 1、3 列。原列 (1,0)、(1,1) 是列空间基。','Ax=0 给 x₃=0、x₁=−2x₂。','取 x₂=1，基础解系只含 (−2,1,0)。']],
+['basis','基、坐标与换基','同一个向量如何换一套坐标？','基要同时满足张成整个空间与线性无关。坐标是沿这组基向量取的系数。基向量的顺序决定坐标的顺序。','v=Pᴮ[v]ᴮ，[v]ᶜ=Pᶜ⁻¹Pᴮ[v]ᴮ。算子在 B 基下的矩阵为 Pᴮ⁻¹APᴮ。','把地图横纵轴改为斜轴，点的位置保持，报出的两项坐标会变。','求 (4,2) 在基 ((1,1),(1,−1)) 下的坐标。',['把两基向量排为 P 的两列。','列方程 c₁+c₂=4、c₁−c₂=2。','得 (c₁,c₂)=(3,1)，重新拼回 (4,2)。']],
+['eigen','特征值与对角化','哪些方向在变换后仍共线？','非零 v 满足 Av=λv 时，v 是特征向量。特征值是沿该方向的倍率。先解特征方程，再逐个求齐次解空间。','det(λI−A)=0，ker(A−λI)。凑齐 n 个独立特征向量 ⇒ A=PDP⁻¹。','只要沿特征方向看，变换就简化成乘法。P 的列顺序必须与 D 上的倍率对应。','对角化 A=[[2,1],[0,3]]。',['特征值为 2、3。分别代入 A−λI。','取 v₂=(1,0)，v₃=(1,1)，这样 P 的两列独立。','D=diag(2,3)，验 AP=PD。求幂时用 Aᵏ=PDᵏP⁻¹。']],
+['proj','内积、正交与投影','哪一个落点最近？','欧氏内积为 Σvᵢuᵢ。内积为零表示正交。施密特方法每次从新向量减去对已有正交方向的投影，然后单位化。','projᵤ v=(v·u)/(u·u) u。最小二乘满足 AᵀA x̂=Aᵀb。','投影像垂直照向目标直线的影子。残差沿垂线，内积检验能快速定位计算错误。','将 (3,1) 投影到 (1,1) 张成的直线。',['内积为 4，目标向量长度平方为 2。','投影系数 2，投影为 (2,2)。','残差 (1,−1) 与 (1,1) 的内积为零。']],
+['quad','二次型与正定','沿任意方向离开原点，值都上升吗？','二次型写成 xᵀAx 时选实对称 A。平方项系数填对角，交叉项系数一分为二。用正交特征向量换轴可以消去交叉项。','x=Py ⇒ xᵀAx=yᵀ(PᵀAP)y。正定 ⇔ 全部特征值为正 ⇔ 全部顺序主子式为正。','正定时，等值线是椭圆。特征方向给出长短轴。特征值有正有负时，同一二次型可以沿不同方向取正、取负。','判定 2x²+2xy+2y²。',['写对称矩阵 [[2,1],[1,2]]。','特征值 3 与 1，单位特征方向为 (1,1)/√2 与 (1,−1)/√2。','在新坐标下为 3u²+v²，故正定。']]
+];
+const quiz = [
+['x+2y−z=1，2x+4y+z=5，求通解。','第二行减去第一行两倍，得 z=1。令 y=t，则 x=2−2t，通解为 (2,0,1)+t(−2,1,0)。'],
+['三阶矩阵 [[1,2,0],[2,5,1],[0,1,2]] 的秩和行列式是多少？','第二行减第一行两倍，再从第三行减新第二行。三角矩阵对角全为 1，所以秩为 3，行列式为 1。'],
+['向量 (1,2,0)、(0,1,1)、(1,3,1) 中，如何取极大无关组？','取前两向量。它们不成比例，且第三向量是前两向量之和。'],
+['在基 ((2,1),(1,1)) 下，(5,3) 的坐标是多少？','列方程 2c₁+c₂=5、c₁+c₂=3，解得 (2,1)。'],
+['二重特征值 1 是否保证 [[1,1],[0,1]] 可以对角化？','A−I 的零空间只有一个独立方向 (1,0)，因此不能对角化。写 A=I+N，N²=0，可得 Aᵏ=I+kN（k 为非负整数）。'],
+['把 (2,0,1) 投到 (1,1,0) 张成的直线。','投影系数为 2/2=1，投影为 (1,1,0)。残差与目标向量内积为零。'],
+['给点 (0,1)、(1,2)、(2,2) 拟合 y=a+bt。','正规方程为 3a+3b=5、3a+5b=6，解得 a=7/6、b=1/2。'],
+['x²+4xy+y² 是正定还是不定？','交叉项系数平分给两个非对角元，矩阵为 [[1,2],[2,1]]，特征值为 3、−1，因此不定。']
+];
+const blue='#1855bd', teal='#087f93', gray='#7b92ad', orange='#a44c12';
+const fmt = n => String(Math.round(n*1000)/1000);
+const pair = v => '('+v.map(fmt).join(', ')+')';
+const isZero = x => Math.abs(x)<1e-8;
+function plotFrame(svg,id,bounds=5){
+  const x=v=>250+v*132/bounds,y=v=>150-v*132/bounds;
+  const line=(a,b,color=blue,w=2,dash='')=>'<line x1="'+x(a[0])+'" y1="'+y(a[1])+'" x2="'+x(b[0])+'" y2="'+y(b[1])+'" stroke="'+color+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' vector-effect="non-scaling-stroke"/>';
+  const txt=(v,s,dx=7,dy=-8)=>'<text x="'+(x(v[0])+dx)+'" y="'+(y(v[1])+dy)+'">'+s+'</text>';
+  let html='<defs><clipPath id="'+id+'Clip"><rect width="500" height="300"/></clipPath><marker id="'+id+'Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="context-stroke"/></marker></defs><rect width="500" height="300" fill="#f8fbff"/>';
+  for(let i=-Math.ceil(bounds*1.85);i<=Math.ceil(bounds*1.85);i++) {
+    html+=line([i,-bounds*1.15],[i,bounds*1.15],'#e0eaf8',1);
+    if(i!==0 && Math.abs(i)<=bounds) html+=txt([i,0],i,4,15);
+  }
+  for(let j=-Math.ceil(bounds);j<=Math.ceil(bounds);j++){
+    html+=line([-bounds*1.9,j],[bounds*1.9,j],'#e0eaf8',1);
+    if(j!==0)html+=txt([0,j],j,5,-3);
+  }
+  html+=line([-bounds*1.9,0],[bounds*1.84,0],gray,1)+line([0,-bounds*1.14],[0,bounds*1.11],gray,1)+txt([bounds*1.72,0],'x')+txt([0,bounds*1.0],'y',-15,-4);
+  const arr=(v,s,c=blue,start=[0,0])=>isZero(v[0]-start[0])&&isZero(v[1]-start[1])?dot(v,s,c):line(start,v,c,2.5).replace('/>',' marker-end="url(#'+id+'Arrow)"/>')+(s?txt(v,s):'');
+  const dot=(v,s,c=orange)=>'<circle cx="'+x(v[0])+'" cy="'+y(v[1])+'" r="5" fill="'+c+'" stroke="white" stroke-width="2"/>'+(s?txt(v,s):'');
+  const polygon=(points,fill='#b8d8ff',color=blue,opacity=.38)=>'<polygon points="'+points.map(v=>x(v[0])+','+y(v[1])).join(' ')+'" stroke="'+color+'" stroke-width="1.5" fill="'+fill+'" fill-opacity="'+opacity+'"/>';
+  const curve=(points,color=blue)=>'<polyline points="'+points.map(v=>x(v[0])+','+y(v[1])).join(' ')+'" stroke="'+color+'" stroke-width="2.2" fill="none"/>';
+  return {line,arr,dot,txt,polygon,curve,done: drawing=>{svg.innerHTML=html+'<g clip-path="url(#'+id+'Clip)">'+drawing+'</g>'}};
+}
+const sum=(u,v)=>[u[0]+v[0],u[1]+v[1]], mul=(k,v)=>[k*v[0],k*v[1]], det=(u,v)=>u[0]*v[1]-u[1]*v[0], inner=(u,v)=>u[0]*v[0]+u[1]*v[1];
+const field=(label,min,max,step,start)=>({label,min,max,step,start});
+const demos = [
+{id:'solve',name:'方程交点',title:'两条直线与三个解的情形',intro:'固定第一条 x+y=1。改变第二条 x+ay=b 的系数和右端。',legend:'蓝色为第一条，青色为第二条，圆点为交点。a=0 时第二条为竖线。',fields:[field('系数 a',-2,3,.1,-1),field('右端 b',-3,3,.1,1)],presets:[['相交',-1,1],['重合',1,1],['平行',1,2],['竖线',0,2]],draw(g,[a,b]){
+  const lines=g.line([-20,21],[20,-19],blue,3)+g.line([b+20*a,-20],[b-20*a,20],teal,2.2,'7 4');
+  if(isZero(a-1)) return [lines,isZero(b-1)?'两条线重合。rank A = rank[A|b] = 1，无穷多解。':'两条线平行分离。rank A = 1，rank[A|b] = 2，无解。'];
+  const y=(b-1)/(a-1),x=1-y;
+  return [lines+g.dot([x,y],'交点'),'唯一解 '+pair([x,y])+'。'+(Math.abs(y)>5?'交点超出坐标视窗。':'代回两式可验算。')];
+}},
+{id:'matrix',name:'矩阵与面积',title:'单位方格怎样被矩阵变形',intro:'两列分别控制 u=Ae₁ 和 v=Ae₂。观察面积与定向。',legend:'虚线方格为原形，蓝色区域为变形后的像。蓝、青箭头为矩阵两列。',fields:[field('a₁₁',-2,2,.5,2),field('a₁₂',-2,2,.5,1),field('a₂₁',-2,2,.5,.5),field('a₂₂',-2,2,.5,1.5)],presets:[['剪切',1,1,0,1],['反射',-1,0,0,1],['压扁',1,2,1,2],['零矩阵',0,0,0,0]],draw(g,[a,b,c,d]){
+ const u=[a,c],v=[b,d],o=[0,0],D=det(u,v);
+ const box=g.line(o,[1,0],gray,1,'4 3')+g.line([1,0],[1,1],gray,1,'4 3')+g.line([1,1],[0,1],gray,1,'4 3')+g.line([0,1],o,gray,1,'4 3');
+ return [box+g.polygon([o,u,sum(u,v),v])+g.arr(u,'Ae₁')+g.arr(v,'Ae₂',teal),'det A = '+fmt(D)+'，面积倍率 = '+fmt(Math.abs(D))+'。'+(isZero(D)?'维数塌缩，矩阵不可逆。':D>0?'保持定向，矩阵可逆。':'翻转定向，矩阵可逆。')];
+}},
+{id:'span',name:'张成与秩',title:'两根箭头能到哪里',intro:'固定 u=(1,1)。改变第二向量方向及两项组合系数。',legend:'蓝色是 u，青色是 v，棕色箭头是 s·u+t·v。虚线标出一条组合路径。',fields:[field('第二向量纵坐标 k',-2,2,.25,-.5),field('系数 s',-2,2,.25,1.5),field('系数 t',-2,2,.25,1)],presets:[['独立',-1,1,1],['相关',1,1,1],['抵消',1,1,-1]],draw(g,[k,s,t]){
+ const u=[1,1],v=[1,k],p=mul(s,u),z=sum(p,mul(t,v)),related=isZero(k-1);
+ return [(related?g.line([-5,-5],[5,5],gray,2,'6 4'):'')+g.arr(u,'u')+g.arr(v,'v',teal)+g.line([0,0],p,gray,1.5,'5 4')+g.line(p,z,teal,1.5,'5 4')+g.arr(z,'su+tv',orange),'组合结果 '+pair(z)+'。det[u v] = '+fmt(k-1)+'。'+(related?'秩为 1，张成一条直线。':'秩为 2，张成整个平面。')];
+}},
+{id:'basis',name:'斜基与坐标',title:'同一个点的两套坐标',intro:'固定斜基 b₁=(1,1)、b₂=(1,−1)。移动向量终点，比较标准与斜基坐标。',legend:'青色网格沿斜基方向，橙色箭头是向量，虚线为斜基分解。',fields:[field('标准坐标 x',-4,4,.25,3),field('标准坐标 y',-4,4,.25,1)],presets:[['沿 b₁',2,2],['沿 b₂',2,-2],['回到零',0,0]],draw(g,[x,y]){
+ const s=(x+y)/2,t=(x-y)/2;
+ let grid='';
+ for(let i=-5;i<=5;i++)grid+=g.line([i-7,i+7],[i+7,i-7],i===0?teal:'#c9e2e8',i===0?1.5:1)+g.line([i-7,-i-7],[i+7,-i+7],i===0?teal:'#c9e2e8',i===0?1.5:1);
+ return [grid+g.arr([1,1],'b₁',teal)+g.arr([1,-1],'b₂',teal)+g.line([0,0],[s,s],teal,2,'5 4')+g.line([s,s],[x,y],teal,2,'5 4')+g.arr([x,y],'v',orange),'标准坐标 '+pair([x,y])+'，在 B 基下为 '+pair([s,t])+'。v = '+fmt(s)+'b₁ + ('+fmt(t)+')b₂。'];
+}},
+{id:'eigen',name:'特征方向',title:'寻找变换后仍共线的向量',intro:'固定 A=[[2,1],[1,2]]。转动单位向量 v，比较 v 和 Av。',legend:'蓝色为 v，橙色为 Av，虚线是两个正交特征方向。',fields:[field('方向角 θ（度）',0,360,1,15)],presets:[['λ=3',45],['λ=1',135],['反向特征向量',225],['一般方向',15]],draw(g,[a]){
+ const rad=a*Math.PI/180,v=[Math.cos(rad),Math.sin(rad)],w=[2*v[0]+v[1],v[0]+2*v[1]],D=det(v,w);
+ const lines=g.line([-5,-5],[5,5],teal,1.5,'6 4')+g.line([-5,5],[5,-5],teal,1.5,'6 4');
+ return [lines+g.arr(w,'Av',orange)+g.arr(v,'v'),'v = '+pair(v)+'，Av = '+pair(w)+'。'+(isZero(D)?'两者共线。特征值 λ = '+fmt(inner(v,w))+'。':'两者不共线，当前 v 不是特征向量。')];
+}},
+{id:'jordan',name:'重根与对角化',title:'一个二重根能提供几个方向',intro:'A=[[2,h],[0,2]] 的特征值一直是 2。改变 h，再转动 v。',legend:'蓝色是 v，橙色是 Av，虚线标出 h≠0 时的特征直线。',fields:[field('剪切量 h',-2,2,.25,1),field('方向角 θ（度）',0,360,1,60)],presets:[['二重根、一个方向',1,60],['二重根、整个平面',0,60],['沿特征方向',1,0]],draw(g,[h,a]){
+ const rad=a*Math.PI/180,v=[Math.cos(rad),Math.sin(rad)],w=[2*v[0]+h*v[1],2*v[1]];
+ return [(isZero(h)?'':g.line([-9,0],[9,0],teal,2,'6 4'))+g.arr(w,'Av',orange)+g.arr(v,'v'),(isZero(h)?'h=0，特征空间二维，可对角化。':'h≠0，特征空间只有 x 轴一维，不能对角化。')+' 当前 v '+(isZero(det(v,w))?'沿特征方向。':'与 Av 不共线。')];
+}},
+{id:'proj',name:'正交投影',title:'在一条直线上找最近点',intro:'改变 v 的坐标和目标直线方向。对照投影与残差。',legend:'蓝色是 v，青色是投影，棕色虚线是残差。',fields:[field('向量横坐标',-4,4,.25,3),field('向量纵坐标',-4,4,.25,1),field('直线方向角（度）',0,180,1,45)],presets:[['斜直线',3,1,45],['残差为零',3,3,45],['投影为零',3,-3,45]],draw(g,[x,y,a]){
+ const rad=a*Math.PI/180,u=[Math.cos(rad),Math.sin(rad)],v=[x,y],c=inner(v,u),p=mul(c,u),r=sum(v,mul(-1,p));
+ return [g.line(mul(-10,u),mul(10,u),gray,1.5)+g.line(p,v,orange,2,'6 4')+g.arr(v,'v')+g.arr(p,'投影',teal),'投影 '+pair(p)+'，残差 '+pair(r)+'。残差与单位方向的内积 = '+fmt(inner(r,u))+'。'];
+}},
+{id:'quad',name:'二次型主轴',title:'从椭圆过渡到双曲线',intro:'固定 q=x²+2bxy+y²。主轴为 y=x 和 y=−x，观察 q=1 的等值线。',legend:'蓝色曲线为 q=1，青色虚线是两条主轴。',fields:[field('交叉项的一半 b',-2,2,.1,.5)],presets:[['正定',.5],['半正定',1],['不定',1.6],['单位圆',0]],draw(g,[b]){
+ const l=1+b,m=1-b,k=Math.SQRT1_2,rot=(u,v)=>[k*(u-v),k*(u+v)];
+ let drawing=g.line([-5,-5],[5,5],teal,1.5,'6 4')+g.line([-5,5],[5,-5],teal,1.5,'6 4');
+ if(l>0&&m>0){
+   drawing+=g.curve(Array.from({length:161},(_,i)=>{const t=i*Math.PI/80;return rot(Math.cos(t)/Math.sqrt(l),Math.sin(t)/Math.sqrt(m))}));
+ }else if(isZero(l)||isZero(m)){
+   for(const s of [-1,1]) drawing+=isZero(l)?g.line(rot(-10,s/Math.sqrt(m)),rot(10,s/Math.sqrt(m))):g.line(rot(s/Math.sqrt(l),-10),rot(s/Math.sqrt(l),10));
+ }else{
+   for(const s of [-1,1])drawing+=g.curve(Array.from({length:141},(_,i)=>{const t=-3.5+i*.05;return l>0?rot(s*Math.cosh(t)/Math.sqrt(l),Math.sinh(t)/Math.sqrt(-m)):rot(Math.sinh(t)/Math.sqrt(-l),s*Math.cosh(t)/Math.sqrt(m))}));
+ }
+ return [drawing,'主轴系数为 '+fmt(l)+' 和 '+fmt(m)+'。'+(l>0&&m>0?'都为正，二次型正定。':isZero(l)||isZero(m)?'有一个为零，二次型半正定。':'一正一负，二次型不定。')];
+}}
+];
+const byId=id=>document.getElementById(id);
+const para=t=>'<p>'+t+'</p>';
+byId('mapLinks').innerHTML=chapters.map(([id,title,question])=>'<a href="#chapter-'+id+'">'+title+'<small>'+question+'</small></a>').join('');
+byId('cards').innerHTML=chapters.map(([id,title,question,body,formula,intuition,problem,steps])=>'<article class="card" id="chapter-'+id+'"><h3>'+title+'</h3>'+para(body)+'<p class="formula">'+formula+'</p><aside class="quick"><strong>快速理解</strong>'+intuition+'</aside><details><summary>看典型题</summary>'+para(problem)+'<ol class="steps">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></details><p><a data-demo="'+id+'" href="#lab">在坐标图中验证 →</a></p></article>').join('');
+byId('quizList').innerHTML=quiz.map(([question,answer],i)=>'<details><summary>'+(i+1)+'．'+question+'</summary>'+para(answer)+'</details>').join('');
+const tabs=byId('tabs');
+tabs.innerHTML=demos.map(d=>'<button type="button" data-tab="'+d.id+'" aria-pressed="false">'+d.name+'</button>').join('');
+let current;
+const values=new Map();
+function show(id){
+ current=demos.find(d=>d.id===id);
+ if(!values.has(id))values.set(id,current.fields.map(f=>f.start));
+ for(const button of tabs.children)button.setAttribute('aria-pressed',button.dataset.tab===id);
+ byId('labTitle').textContent=current.title;
+ byId('labIntro').textContent=current.intro;
+ byId('legend').textContent=current.legend;
+ byId('plot').setAttribute('aria-label',current.title+'。'+current.legend);
+ byId('fields').innerHTML=current.fields.map((f,i)=>'<label for="param'+i+'">'+f.label+' <output for="param'+i+'"></output><input id="param'+i+'" type="range" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" data-field="'+i+'"></label>').join('');
+ byId('presets').innerHTML=current.presets.map((p,i)=>'<button type="button" data-preset="'+i+'">'+p[0]+'</button>').join('');
+ refresh();
+}
+function refresh(){
+ const v=values.get(current.id);
+ const g=plotFrame(byId('plot'),'labPlot');
+ const [drawing,status]=current.draw(g,v);
+ g.done(drawing);
+ byId('result').textContent=status;
+ [...byId('fields').children].forEach((label,i)=>{
+   label.querySelector('output').value=fmt(v[i]);
+   label.querySelector('input').value=v[i];
+ });
+}
+tabs.addEventListener('click',event=>{if(event.target.dataset.tab)show(event.target.dataset.tab)});
+byId('fields').addEventListener('input',event=>{
+ if(event.target.type==='range'){values.get(current.id)[Number(event.target.dataset.field)]=Number(event.target.value);refresh()}
+});
+byId('presets').addEventListener('click',event=>{
+ if(event.target.dataset.preset===undefined)return;
+ values.set(current.id,current.presets[Number(event.target.dataset.preset)].slice(1));
+ refresh();
+});
+byId('cards').addEventListener('click',event=>{if(event.target.dataset.demo)show(event.target.dataset.demo)});
+const hero=plotFrame(byId('heroPlot'),'heroArrows',4);
+const [heroDrawing]=demos[1].draw(hero,[2,1,.5,1.5]);
+hero.done(heroDrawing);
+show('solve');
+</script>
+</body>
+</html>
